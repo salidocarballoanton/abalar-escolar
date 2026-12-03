@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0877b9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Abalar Escolar">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Abalar Escolar · IES Concepción Arenal</title>
+  <style>
+    :root{--blue:#0877b9;--ink:#1b2832;--bg:#f2f6f9;--muted:#6c7a86;--line:#e2eaf0}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+    header{background:var(--blue);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 20px}
+    .brand{font-weight:750;letter-spacing:.3px}h1{font-size:24px;margin:16px 0 4px}header p{margin:0;color:#e0f2fe;font-size:13px}
+    main{max-width:680px;margin:auto;padding:16px 14px calc(28px + env(safe-area-inset-bottom))}
+    .welcome{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 16px;gap:12px}
+    .welcome small,.muted{color:var(--muted)}.welcome h2{margin:3px 0;font-size:22px}
+    .avatar{width:54px;height:54px;border-radius:14px;overflow:hidden;border:2px solid #fff;box-shadow:0 2px 8px #0877b930;background:#fff;flex:0 0 54px}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+    nav button,.card,.panel-frame{background:#fff;border:1px solid var(--line);border-radius:14px}
+    nav button{padding:13px 5px;color:var(--ink);font-weight:650;font-size:13px;cursor:pointer}
+    nav button.active{background:#dceffa;border-color:var(--blue);color:var(--blue)}
+    .ico{display:block;font-size:22px;margin-bottom:6px}.card{padding:16px;margin:0 0 12px}.card h3{margin:0 0 12px;font-size:17px}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px}.divider{height:1px;background:var(--line);margin:12px 0}
+    .pill{font-size:11px;border-radius:20px;padding:5px 9px;background:#fff2d9;color:#9a5a00;font-weight:650}
+    .sub{font-size:12px;color:var(--muted);margin-top:3px}.class{font-size:14px;margin:8px 0;display:flex;gap:8px;align-items:flex-start}.dot{color:var(--blue)}
+    .panel-frame{overflow:hidden;margin-bottom:12px}.top-blue-bar{background:var(--blue);color:#fff;padding:14px 16px 0}
+    .top-blue-title{text-align:center;font-size:20px;font-weight:500;margin:0 0 2px}.top-blue-sub{text-align:center;font-size:13px;color:#d9effc;margin:0 0 12px}
+    .horiz-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;align-items:stretch;margin:0 -16px}
+    .horiz-tabs button{appearance:none;background:transparent;border:0;color:#ffffffe0;font-size:13px;font-weight:500;padding:10px 4px 14px;position:relative;cursor:pointer;white-space:nowrap}
+    .horiz-tabs button.active{color:#fff;font-weight:700}.horiz-tabs button.active:after{content:"";position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:#fff}
+    .schedule-list{padding:14px 16px 8px}.timeline-row{display:grid;grid-template-columns:64px 24px 1fr;align-items:stretch;min-height:76px}
+    .time-col{padding-top:2px;text-align:right;padding-right:6px}.time-start{font-size:16px;font-weight:500;color:#222;line-height:1.15}
+    .time-end{font-size:13px;color:#8c96a0;margin-top:2px}.rail-col{position:relative;display:flex;justify-content:center}
+    .rail-col:before{content:"";position:absolute;top:9px;bottom:-9px;width:2px;background:#b5bec6}
+    .timeline-row:last-child .rail-col:before{bottom:18px}.rail-dot{position:relative;z-index:1;width:10px;height:10px;border-radius:50%;background:#8e98a2;margin-top:5px}
+    .lesson-col{padding:0 0 18px 10px}.lesson-title{font-size:16px;font-weight:500;color:#222;line-height:1.25}
+    .lesson-teacher{font-size:13px;color:#7f8a93;margin-top:4px}.grades-empty{padding:28px 20px;text-align:center}
+    .grades-empty-badge{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#e6f2fa;color:var(--blue);font-size:20px;font-weight:700;margin-bottom:10px}
+    .grades-empty-title{font-size:16px;font-weight:650;color:var(--ink);margin:0 0 6px}.grades-empty-sub{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
+    .field{font-size:12px;color:var(--muted);margin-top:12px}.value{font-weight:650;margin-top:3px}
+    footer{text-align:center;color:#718291;font-size:11px;padding:16px 4px;letter-spacing:.3px}
+    #login{background:#fff;border:1px solid var(--line);padding:22px;border-radius:16px;text-align:center}
+    #login input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;margin:8px 0 12px;font-size:16px}
+    .primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:13px 18px;font-weight:700;width:100%;cursor:pointer}
+    .logout{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;color:var(--ink);margin-top:8px;cursor:pointer}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+<header><div class="brand">🎓 ABALAR ESCOLAR</div><h1>IES Concepción Arenal</h1><p>Plataforma educativa · Antón Salido</p></header>
+<main>
+  <section id="login"><div style="font-size:42px">👤</div><h2>Iniciar sesión</h2><p class="muted" style="font-size:13px">Acceso de demostración.</p><input value="Antón" aria-label="Usuario" readonly><input id="pass" type="password" placeholder="Contraseña" aria-label="Contraseña"><button class="primary" id="enter">Entrar</button></section>
+  <section id="app" hidden>
+    <div class="welcome"><div><small>Bienvenido/a</small><h2>Antón Salido</h2><small>IES Concepción Arenal</small></div><div class="avatar"><img src="IMG_2853.jpeg" alt="Foto de perfil"></div></div>
+    <nav id="nav">
+      <button data-page="Inicio" class="active"><span class="ico">⌂</span>Inicio</button><button data-page="Horario"><span class="ico">▦</span>Horario</button><button data-page="Notas"><span class="ico">📘</span>Notas</button>
+      <button data-page="Asistencia"><span class="ico">☑</span>Asistencia</button><button data-page="Datos"><span class="ico">♙</span>Datos</button><button data-page="Comunicaciones"><span class="ico">✉</span>Mensajes</button>
+    </nav>
+    <div id="content"></div><button class="logout" id="logout">Cerrar sesión</button>
+  </section>
+  <footer>IES CONCEPCIÓN ARENAL · ABALAR ESCOLAR</footer>
+</main>
+<script>
+const schedule={
+"Lunes":[["08:30–09:20","Inglés profesional (GM)","Fernando García Casal"],["09:20–10:10","Muestreo y operaciones unitarias de laboratorio","Cecilia Vigo Sueiras"],["10:30–11:20","Muestreo y operaciones unitarias de laboratorio","Cecilia Vigo Sueiras"],["11:20–12:10","Muestreo y operaciones unitarias de laboratorio","Cecilia Vigo Sueiras"],["12:30–13:20","Química aplicada","Anhaí González Díaz"],["13:20–14:10","Química aplicada","Anhaí González Díaz"],["16:00–16:50","Pruebas fisicoquímicas","Rocío Pérez Porto"],["16:50–17:40","Pruebas fisicoquímicas","Rocío Pérez Porto"]],
+"Martes":[["08:30–09:20","Sistematización y comunicaciones","Laura Méndez"],["09:20–10:10","Itinerario y almacenamiento","Diego Fernández"],["10:30–11:20","Pruebas fisicoquímicas","Rocío Pérez Porto"],["11:20–12:10","Pruebas fisicoquímicas","Rocío Pérez Porto"],["12:30–13:20","Inglés profesional","Fernando García Casal"],["13:20–14:10","Almacenamiento","Diego Fernández"],["16:00–16:50","Química aplicada","Anhaí González Díaz"],["16:50–17:40","Química aplicada","Anhaí González Díaz"]],
+"Miércoles":[["08:30–09:20","Pruebas fisicoquímicas","Rocío Pérez Porto"],["09:20–10:10","Pruebas fisicoquímicas","Rocío Pérez Porto"],["10:30–11:20","Itinerario y almacenamiento","Diego Fernández"],["11:20–12:10","Operaciones unitarias de laboratorio","Marta López"],["12:30–13:20","Operaciones unitarias de laboratorio","Marta López"],["13:20–14:10","Operaciones unitarias de laboratorio","Marta López"],["16:00–16:50","Operaciones unitarias de laboratorio","Marta López"]],
+"Jueves":[["08:30–09:20","Seguridad y prevención","Javier Rodríguez"],["09:20–10:10","Almacenamiento","Diego Fernández"],["10:30–11:20","Almacenamiento","Diego Fernández"],["11:20–12:10","Química aplicada","Anhaí González Díaz"],["12:30–13:20","Itinerario y almacenamiento","Diego Fernández"],["13:20–14:10","Itinerario y almacenamiento","Diego Fernández"],["16:00–16:50","Operaciones unitarias de laboratorio","Marta López"]],
+"Viernes":[["08:30–09:20","Seguridad y prevención","Javier Rodríguez"],["09:20–10:10","Seguridad y prevención","Javier Rodríguez"],["10:30–11:20","Operaciones unitarias de laboratorio","Marta López"],["11:20–12:10","Operaciones unitarias de laboratorio","Marta López"],["12:30–13:20","Química aplicada","Anhaí González Díaz"],["13:20–14:10","Química aplicada","Anhaí González Díaz"],["16:00–16:50","Inglés profesional","Fernando García Casal"],["16:50–17:40","Inglés profesional","Fernando García Casal"]]};
+const absences=[
+{date:"01/10",day:"Jueves",type:"Falta de puntualidad",classes:["Seguridad y prevención"]},
+{date:"27/10",day:"Martes",type:"Falta de asistencia",classes:schedule.Martes.map(x=>x[1])},
+{date:"17/11",day:"Martes",type:"Falta de asistencia",classes:schedule.Martes.map(x=>x[1])},
+{date:"30/11",day:"Lunes",type:"Falta de asistencia",classes:schedule.Lunes.map(x=>x[1])}];
+const dayTabs=[{key:"Lunes",short:"L"},{key:"Martes",short:"M"},{key:"Miércoles",short:"X"},{key:"Jueves",short:"J"},{key:"Viernes",short:"V"}];
+const evalTabs=["1ª Ava.","2ª Ava.","3ª Ava.","Ord.","Extra."];
+let page="Inicio",selectedDay="Lunes",selectedEval="1ª Ava.";
+const $=s=>document.querySelector(s);
+$("#enter").addEventListener("click",()=>{$("#login").hidden=true;$("#app").hidden=false;render();});
+$("#logout").addEventListener("click",()=>{$("#app").hidden=true;$("#login").hidden=false;$("#pass").value="";});
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;page=b.dataset.page;document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===b));render();});
+function splitRange(range){const parts=range.split(/[–-]/);return{start:(parts[0]||"").trim(),end:(parts[1]||"").trim()};}
+function render(){
+ const c=$("#content");
+ if(page==="Inicio")c.innerHTML=`<div class="card"><h3>Resumen escolar</h3><div class="row"><b>Calificaciones</b><span class="pill">Pendientes</span></div><p class="muted">Aún no han sido publicadas por el centro.</p><div class="divider"></div><div class="row"><b>Incidencias de asistencia</b><b>4</b></div><p class="muted">IES Concepción Arenal</p></div>`;
+ if(page==="Horario"){
+  const items=schedule[selectedDay].map(([range,subject,teacher])=>{const{start,end}=splitRange(range);return `<div class="timeline-row"><div class="time-col"><div class="time-start">${start}</div><div class="time-end">${end}</div></div><div class="rail-col"><span class="rail-dot"></span></div><div class="lesson-col"><div class="lesson-title">${subject}</div><div class="lesson-teacher">${teacher}</div></div></div>`;}).join("");
+  c.innerHTML=`<div class="panel-frame"><div class="top-blue-bar"><div class="top-blue-title">Horario</div><div class="top-blue-sub">Antón · ${selectedDay}</div><div class="horiz-tabs">${dayTabs.map(d=>`<button type="button" data-day="${d.key}" class="${selectedDay===d.key?"active":""}">${d.short}</button>`).join("")}</div></div><div class="schedule-list">${items}</div></div>`;
+ }
+ if(page==="Notas")c.innerHTML=`<div class="panel-frame"><div class="top-blue-bar"><div class="top-blue-title">Calificaciones</div><div class="top-blue-sub">Antón · IES Concepción Arenal</div><div class="horiz-tabs">${evalTabs.map(ev=>`<button type="button" data-eval="${ev}" class="${selectedEval===ev?"active":""}">${ev}</button>`).join("")}</div></div><div class="grades-empty"><div class="grades-empty-badge">i</div><p class="grades-empty-title">Aún no han sido publicadas por el centro</p><p class="grades-empty-sub">Las calificaciones correspondientes a <b>${selectedEval}</b> todavía no están disponibles.</p></div></div>`;
+ if(page==="Asistencia")c.innerHTML=`<h3>Registro de asistencia</h3><p class="muted">4 registros</p>`+absences.map(a=>`<div class="card"><div class="row"><b>${a.type}</b><span class="pill">${a.date}</span></div><div class="sub">${a.date} · ${a.day}</div><div class="divider"></div><div class="sub" style="font-weight:700;margin-bottom:8px">CLASES DE ESE DÍA</div>${a.classes.map(x=>`<div class="class"><span class="dot">●</span><span>${x}</span></div>`).join("")}</div>`).join("");
+ if(page==="Datos")c.innerHTML=`<div class="card"><h3>Datos del alumno</h3><div class="field">Nombre completo</div><div class="value">Antón Salido Carballo</div><div class="field">DNI</div><div class="value">••••••10S</div><div class="field">Teléfono</div><div class="value">••• ••• 616</div><div class="field">Centro</div><div class="value">IES Concepción Arenal</div></div>`;
+ if(page==="Comunicaciones")c.innerHTML=`<div class="card"><h3>Comunicaciones</h3><p class="muted">No hay comunicaciones nuevas.</p></div>`;
+ c.querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{selectedDay=b.dataset.day;render();}));
+ c.querySelectorAll("[data-eval]").forEach(b=>b.addEventListener("click",()=>{selectedEval=b.dataset.eval;render();}));
+}
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
